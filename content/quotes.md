@@ -186,8 +186,6 @@ date: 2024-05-18
 
 <blockquote class="english-blockquote">The problem with young anime artists today is that the only thing they study is anime. When we were young, we studied French literature, we studied impressionism, we read Dostoevsky. We swallowed everything. And then we went and created original anime. But if you grow up and all you watch is anime, you're just regurgitating spinning wheels.<footer class="english-footer">Hayao Miyazaki on modern anime, via Roland Kelts the author of 'Japanamerica' </footer></blockquote>
 
+<blockquote class="farsi-blockquote">اما آنانی که به خداوند امید بسته‌اند نیروی تازه می‌یابند و مانند عقاب پرواز می‌کنند؛ می‌دوند و خسته نمی‌شوند، راه می‌روند و ناتوان نمی‌گردند.<footer class="farsi-footer">اشعیا، باب ۴۰، آیه ۳۱</footer></blockquote>
 
-
-
-
-
+<blockquote class="english-blockquote">Sacrifice is nothing other than the production of sacred things.<footer class="english-footer">Georges Bataille</footer></blockquote>
