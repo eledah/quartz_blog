@@ -13,9 +13,12 @@ $breakpoints: (
   desktop: 1200px,
 );
 
-$mobile: "(width <= #{map.get($breakpoints, mobile)})";
+$mobileBreakpoint: map.get($breakpoints, mobile);
+$desktopBreakpoint: map.get($breakpoints, desktop);
+
+$mobile: "(width <= #{$mobileBreakpoint})";
 $tablet: "(max-width: 0)";
-$desktop: "(width > #{map.get($breakpoints, mobile)})";
+$desktop: "(width > #{$mobileBreakpoint})";
 
 $pageWidth: 750px;
 $sidePanelWidth: 380px;
