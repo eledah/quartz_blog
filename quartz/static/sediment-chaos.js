@@ -9,81 +9,81 @@
   const EMOJIS = ["🥤", "🌪️", "💥", "🫧", "🌈", "⚡", "🔥", "🌀", "😵‍💫", "🧪", "🍋", "💀", "👁️", "✨", "🚀", "🎉", "💸", "🧨", "🪩", "🍕"]
   const TRAIL = ["🫧", "✨", "⚡", "💥", "🌈", "🔥", "🌀", "🥤"]
   const TOASTS = [
-    "💥 تکان دادیش! نوشابه‌ت ترکید!",
-    "🎁 تبریک! برندهٔ ۰ ریال شدی!",
-    "🚨 هشدار: آشوب به سطح بحرانی رسید!",
-    "🫧 خاکشیر در حال جوشیدن است...",
-    "📢 لطفاً پاپ‌آپ‌ها را مسدود نکنید!",
-    "💾 ادامهٔ مطلب در حال دانلود است...",
-    "😵‍💫 چشمانت را ببند، ادامه دارد!",
+    "💥 تکونش دادی! نوشابه‌ت ترکید!",
+    "🎁 تبریک! صفر ریال برنده شدی!",
+    "🚨 اخطار: آشوب داره به اوجش می‌رسه!",
+    "🫧 خاکشیر داره می‌جوشه...",
+    "📢 بابا پاپ‌آپ‌ها رو بلاک نکن!",
+    "💾 ادامهٔ مطلب داره دانلود می‌شه...",
+    "😵‍💫 چشات رو ببند، ادامه داره!",
   ]
   const MARQUEE =
-    "💥 هر چی بلدی رو بریز دور 💥 خاکشیر رو هم بزن 💥 نوشابه رو تکان بده 💥 اینجا هیچ‌چیز مهم نیست 💥 فقط آشوب 💥 "
+    "💥 هر چی بلدی بریز دور 💥 خاکشیر رو هم بزن 💥 نوشابه رو تکون بده 💥 اینجا هیچی مهم نیست 💥 فقط آشوب 💥 "
   const POPUPS = [
     {
       title: "🎁 برنده شدی!!!",
-      body: "<strong>شما برندهٔ یک لیوان خاکشیر مجازی شدید!</strong><br>برای دریافت جایزه فوراً کلیک کنید.",
-      primary: "گرفتن جایزه",
+      body: "<strong>یه لیوان خاکشیر مجازی برنده شدی!</strong><br>برای گرفتن جایزه حتماً کلیک کن.",
+      primary: "جایزه‌مو بده",
       secondary: "بعداً",
-      toast: "🎉 جایزه‌ات را در پاپ‌آپ بعدی پیدا کن!",
+      toast: "🎉 جایزه‌ت تو پاپ‌آپ بعدیه!",
     },
     {
-      title: "⚠️ هشدار ویروس!",
-      body: "<strong>کامپیوتر شما ۹۹ ویروس دارد!</strong><br>شاید هم ۱۰۰ تا. نمی‌دانیم. لطفاً نگران باشید.",
-      primary: "پاک‌سازی فوری",
+      title: "⚠️ ویروس گرفتی!",
+      body: "<strong>کامپیوترت ۹۹ تا ویروس داره!</strong><br>شایدم ۱۰۰ تا. نمی‌دونیم. بیشتر نگران شو.",
+      primary: "پاکش کن!",
       secondary: "نگران شدم",
-      toast: "🛡️ ویروس‌ها با موفقیت بیشتر شدند!",
+      toast: "🛡️ ویروس‌ها با موفقیت بیشتر شدن!",
     },
     {
-      title: "📥 دانلود ادامه مطلب",
-      body: "<strong>ادامهٔ این مطلب آمادهٔ دانلود است!</strong><br>حجم: ۸ مگابایت. سرعت: خیلی کم.",
-      primary: "دانلود رایگان",
-      secondary: "نمی‌خواهم",
-      toast: "📥 دانلود شروع شد... و همین‌جا تمام شد!",
+      title: "📥 ادامه مطلب رو دانلود کن",
+      body: "<strong>ادامهٔ این مطلب آمادهٔ دانلوده!</strong><br>حجم: ۸ مگابایت. سرعت: خیلی کم.",
+      primary: "رایگان دانلود کن",
+      secondary: "نمی‌خوام",
+      toast: "📥 دانلود شروع شد... همین‌جا هم تموم شد!",
     },
     {
-      title: "💰 درآمد دلاری در خانه!",
-      body: "<strong>با یک ترفند عجیب روزی ۳ میلیون تومان!</strong><br>فقط به اینترنت و یک کیبورد نیاز دارید.",
+      title: "💰 توی خونه دلار دربیار!",
+      body: "<strong>با یه ترفند عجیب روزی ۳ میلیون تومان!</strong><br>فقط اینترنت می‌خوای و یه کیبورد.",
       primary: "شروع کن!",
       secondary: "شوخی می‌کنی؟",
-      toast: "💸 حساب بانکی‌تان به سرعت خالی شد!",
+      toast: "💸 حسابت سریع خالی شد!",
     },
     {
       title: "💬 پشتیبانی آنلاین",
-      body: "<strong>سلام! چرا آفلاین هستی؟</strong><br>ما ۲۴ ساعته بیداریم. حتی وقتی خوابیم.",
-      primary: "چت کن",
+      body: "<strong>سلام! چرا آفلاینی؟</strong><br>ما ۲۴ ساعته بیداریم. حتی وقتی خوابیم.",
+      primary: "چت کنیم",
       secondary: "ببندش",
       toast: "💬 پشتیبان: سلام! سلام! سلام!",
     },
     {
-      title: "🚀 اینترنت شما سریع شد",
-      body: "<strong>اینترنت شما ۳ برابر سریع‌تر شد!</strong><br>باور نمی‌کنی؟ پس چرا صفحه دارد می‌جنبد؟",
+      title: "🚀 اینترنتت سریع شد",
+      body: "<strong>اینترنتت ۳ برابر سریع‌تر شد!</strong><br>باور نمی‌کنی؟ پس چرا صفحه داره می‌لرزه؟",
       primary: "تست کن",
-      secondary: "نمی‌فهمم",
+      secondary: "نفهمیدم",
       toast: "🚀 سرعت اینترنت: خیلی زیاد یا خیلی کم!",
     },
     {
-      title: "🍕 پیتزا رایگان",
-      body: "<strong>یک پیتزای مجازی رایگان دریافت کنید!</strong><br>ارسال فقط تا ۵۰۰ سال آینده.",
-      primary: "سفارش پیتزا",
+      title: "🍕 پیتزای رایگان",
+      body: "<strong>یه پیتزای مجازی رایگان بگیر!</strong><br>ارسال فقط تا ۵۰۰ سال دیگه.",
+      primary: "سفارش بده",
       secondary: "گرسنه نیستم",
-      toast: "🍕 سفارش ثبت شد! (هیچ پیتزایی نیامد)",
+      toast: "🍕 سفارش ثبت شد! (هیچ پیتزایی نیومد)",
     },
     {
       title: "🧠 تست هوش سریع",
-      body: "<strong>ضریب هوشی شما ۱۹۹ است!</strong><br>برای دیدن نتیجه، ۴۷ پاپ‌آپ دیگر را ببندید.",
-      primary: "دیدن نتیجه",
+      body: "<strong>ضریب هوشیت ۱۹۹ه!</strong><br>برای دیدن نتیجه، ۴۷ تا پاپ‌آپ دیگه رو ببند.",
+      primary: "نتیجه رو ببین",
       secondary: "بی‌خیال",
-      toast: "🧠 نتیجه: شما در حال خواندن این صفحه‌اید!",
+      toast: "🧠 نتیجه: تو داری همین صفحه رو می‌خونی!",
     },
   ]
   const ADS = [
-    { title: "چربی شکم را در ۳ روز آب کنید!", offer: "با خاکشیر!" },
-    { title: "یک ترفند عجیب برای افزایش عمر باتری", offer: "فوری!" },
-    { title: "دانلود آهنگ جدید بدون فیلتر", offer: "همین حالا!" },
-    { title: "کسب درآمد دلاری در خانه!", offer: "بدون سرمایه!" },
-    { title: "راز جوانی مادربزرگ‌ها", offer: "شگفت‌انگیز است!" },
-    { title: "این عکس را باور نخواهید کرد", offer: "۱۰۰٪ واقعی!" },
+    { title: "چربی شکمت رو ۳ روزه آب کن!", offer: "با خاکشیر!" },
+    { title: "یه ترفند عجیب برای بیشتر شدن عمر باتری", offer: "فوری!" },
+    { title: "آهنگ جدید بدون فیلتر دانلود کن", offer: "همین حالا!" },
+    { title: "توی خونه دلار دربیار!", offer: "بدون سرمایه!" },
+    { title: "راز جوونی مادربزرگ‌ها", offer: "باورنکردنیه!" },
+    { title: "این عکس رو باور نمی‌کنی", offer: "۱۰۰٪ واقعیه!" },
   ]
 
   let state = null
@@ -381,7 +381,7 @@
 
     const bottombar = make("div", "chaos-bottombar")
     const btrack = make("div", "chaos-marquee-track")
-    btrack.innerHTML = `<span>⚠️ توجه: این صفحه کاملاً واقعی است ⚠️ &nbsp; 💾 لطفاً تا پایان صبر کنید 💾 &nbsp; 🚧 در حال ساخت 🚧 &nbsp; ${MARQUEE}</span><span>⚠️ توجه: این صفحه کاملاً واقعی است ⚠️ &nbsp; 💾 لطفاً تا پایان صبر کنید 💾 &nbsp; 🚧 در حال ساخت 🚧 &nbsp; ${MARQUEE}</span>`
+    btrack.innerHTML = `<span>⚠️ حواست باشه: این صفحه کاملاً واقعیه ⚠️ &nbsp; 💾 تا آخرش صبر کن 💾 &nbsp; 🚧 داره ساخته می‌شه 🚧 &nbsp; ${MARQUEE}</span><span>⚠️ حواست باشه: این صفحه کاملاً واقعیه ⚠️ &nbsp; 💾 تا آخرش صبر کن 💾 &nbsp; 🚧 داره ساخته می‌شه 🚧 &nbsp; ${MARQUEE}</span>`
     bottombar.appendChild(btrack)
     document.body.appendChild(bottombar)
 
@@ -409,17 +409,17 @@
     every(updateCounter, 650)
 
     const loader = make("div", "chaos-loader")
-    const loaderLabel = make("div", "", "در حال بارگذاری ادامهٔ مطلب...")
+    const loaderLabel = make("div", "", "داریم ادامهٔ مطلب رو لود می‌کنیم...")
     loader.appendChild(loaderLabel)
     loader.appendChild(make("div", "chaos-loader-bar", '<div class="chaos-loader-fill"></div>'))
     document.body.appendChild(loader)
     s.loaderLabel = loaderLabel
     const loadMessages = [
-      "در حال بارگذاری ادامهٔ مطلب...",
-      "در حال فشرده‌سازی نوشابه...",
-      "در حال هم زدن خاکشیر...",
-      "لطفاً صبر کنید، ۹۹٪ رفت!",
-      "در حال دانلود پاپ‌آپ‌های بیشتر...",
+      "داریم ادامهٔ مطلب رو لود می‌کنیم...",
+      "داریم نوشابه رو فشرده می‌کنیم...",
+      "داریم خاکشیر رو هم می‌زنیم...",
+      "یه کم صبر کن، ۹۹٪ رفت!",
+      "داریم پاپ‌آپ‌های بیشتر دانلود می‌کنیم...",
     ]
     let loadIdx = 0
     every(() => {
@@ -428,12 +428,12 @@
     }, 2100)
 
     const cookie = make("div", "chaos-cookie")
-    cookie.innerHTML = `<span>🍪 این سایت از کوکی‌ها، خاکشیر و حدود ۴۷ پاپ‌آپ استفاده می‌کند. موافقید؟</span><button type="button">موافقم، ادامه بده!</button>`
+    cookie.innerHTML = `<span>🍪 این سایت از کوکی‌ها، خاکشیر و حدود ۴۷ پاپ‌آپ استفاده می‌کنه. موافقی؟</span><button type="button">موافقم، بریم!</button>`
     const cookieBtn = cookie.querySelector("button")
     cookieBtn.addEventListener(
       "click",
       () => {
-        showToast("🍪 کوکی‌ها پذیرفته شدند! (البته همه‌شان را خوردیم)")
+        showToast("🍪 کوکی‌ها قبول شد! (راستش همه‌شون رو خوردیم)")
         spawnEmojiRain(18)
         fireFlash(120)
         cookie.style.display = "none"
@@ -443,11 +443,11 @@
     )
     document.body.appendChild(cookie)
 
-    const chat = make("div", "chaos-chat", "سلام! 👋<br>من پشتیبان آنلاین هستم.<br>تخفیف ویژه فقط برای تو!")
+    const chat = make("div", "chaos-chat", "سلام! 👋<br>من پشتیبان آنلاینم.<br>یه تخفیف ویژه فقط برات دارم!")
     chat.addEventListener(
       "click",
       () => {
-        showToast("💬 پشتیبان: همین حالا ۳ پاپ‌آپ جدید باز شد!")
+        showToast("💬 پشتیبان: همین الان ۳ تا پاپ‌آپ جدید باز شد!")
         spawnPopup()
         spawnPopup()
       },
@@ -564,7 +564,7 @@
       popup.innerHTML = `
         <div class="chaos-popup-title">
           <span>${data.title}</span>
-          <button type="button" class="chaos-popup-close" aria-label="بستن">×</button>
+          <button type="button" class="chaos-popup-close" aria-label="ببند">×</button>
         </div>
         <div class="chaos-popup-body">
           <div>${data.body}</div>
@@ -722,13 +722,13 @@
     function toggleAudio() {
       const a = initAudio()
       if (!a) {
-        showToast("🔇 مرورگر شما صدا را نمی‌پذیرد!")
+        showToast("🔇 مرورگرت صدا رو نمی‌پذیره!")
         return
       }
       s.audioOn = !s.audioOn
       if (s.audioOn) {
         enableAudio()
-        showToast("🔊 صدای نوشابه روشن شد! لطفاً با هدفون گوش ندهید!")
+        showToast("🔊 صدای نوشابه روشن شد! با هدفون گوش نده!")
       } else {
         if (a.ctx.state === "suspended") a.ctx.resume().catch(() => {})
         a.master.gain.value = 0
@@ -737,7 +737,7 @@
           s.intervals.delete(a.blipTimer)
           a.blipTimer = null
         }
-        showToast("🔇 صدای نوشابه خاموش شد! (بقیه‌اش هست)")
+        showToast("🔇 صدای نوشابه خاموش شد! (بقیه‌ش هست)")
       }
       if (audioBtn) audioBtn.textContent = s.audioOn ? "🔇 صدای نوشابه" : "🔊 صدای نوشابه"
     }
@@ -781,7 +781,7 @@
       return btn
     }
 
-    addButton("💥 تکان بده", () => {
+    addButton("💥 تکونش بده", () => {
       addBurst(innerWidth / 2, innerHeight / 2, 160, 1.5)
       spawnEmojiRain(18)
       fireFlash()
@@ -789,21 +789,21 @@
       showToast(pick(TOASTS))
       if (s.audio && s.audioOn) s.audio.blip()
     })
-    addButton("🌈 رنگ", () => {
+    addButton("🌈 رنگ عوض کن", () => {
       s.hue = randInt(0, 360)
       document.documentElement.style.setProperty("--chaos-hue", s.hue + "deg")
       document.body.style.setProperty("--chaos-hue", s.hue + "deg")
       spawnEmojiRain(10)
-      showToast("🌈 رنگ‌ها قاطی شدند! انتخاب با شماست!")
+      showToast("🌈 رنگ‌ها قاطی شد! خودت انتخاب کن!")
     })
     addButton("🌀 گرداب", () => {
       s.vortex = !s.vortex
-      showToast(s.vortex ? "🌀 گرداب روشن شد! مکنده است!" : "🌀 گرداب خاموش شد! (برای الان)")
+      showToast(s.vortex ? "🌀 گرداب روشن شد! داره می‌کشه!" : "🌀 گرداب خاموش شد! (فعلاً)")
       if (s.vortex) spawnEmojiRain(12)
     })
-    addButton("☄️ باران", () => {
+    addButton("☄️ بارون", () => {
       spawnEmojiRain(45)
-      showToast("☄️ باران موشک و پشمک آغاز شد!")
+      showToast("☄️ بارون موشک و پشمک شروع شد!")
     })
     audioBtn = addButton(s.audioOn ? "🔇 صدای نوشابه" : "🔊 صدای نوشابه", toggleAudio)
     addButton("☢️ حالت آشوب", () => party())
@@ -811,10 +811,10 @@
       spamHeadingsGlitch()
       spawnEmojiRain(20)
       shake(500)
-      showToast("🪩 رقص رسمی آغاز شد!")
+      showToast("🪩 رقص رسمی شروع شد!")
     })
     addButton("🚪 فرار", () => {
-      showToast("🚪 فرار ممکن نیست! اینجا خانهٔ شماست!")
+      showToast("🚪 فرار ممکن نیست! اینجا خونهٔ خودته!")
       spawnPopup()
       spawnEmojiRain(16)
     })
@@ -849,7 +849,7 @@
     let partyTimer = 0
     function party() {
       document.body.classList.add("chaos-party")
-      showToast("☢️ حالت آشوب فعال شد! از صفحه فرار کن!")
+      showToast("☢️ حالت آشوب فعال شد! از صفحه در برو!")
       spawnEmojiRain(55)
       spamHeadingsGlitch()
       for (let i = 0; i < 7; i++) {
@@ -933,9 +933,9 @@
     s.titleTimer = every(() => {
       document.title = pick([
         "💰💰 برنده شدی! کلیک کن! 💰💰",
-        "⚠️ هشدار: این صفحه کاملاً واقعی است ⚠️",
-        "🎁 دانلود رایگان ادامه مطلب! 🎁",
-        "🚨 پاپ‌آپ جدید رسید! 🚨",
+        "⚠️ اخطار: این صفحه کاملاً واقعیه ⚠️",
+        "🎁 ادامه مطلب رو رایگان دانلود کن! 🎁",
+        "🚨 یه پاپ‌آپ جدید اومد! 🚨",
         s.originalTitle,
       ])
     }, 900)
@@ -950,7 +950,7 @@
     later(() => {
       if (state === s) {
         spawnPopup()
-        showToast("🎉 خوش آمدید! صدا پیش‌فرض روشن است؛ یک‌جا کلیک کن!")
+        showToast("🎉 خوش اومدی! صدا پیش‌فرض روشنه؛ یه جا کلیک کن!")
       }
     }, 900)
   }
