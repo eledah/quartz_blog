@@ -1579,13 +1579,6 @@ body[data-slug="notes/sediment-stirring"] {
   cursor: crosshair;
 }
 
-@media (pointer: fine) {
-  body[data-slug="notes/sediment-stirring"],
-  body[data-slug="notes/sediment-stirring"] * {
-    cursor: none !important;
-  }
-}
-
 body[data-slug="notes/sediment-stirring"] #chaos-bg {
   position: fixed;
   inset: 0;
@@ -1908,17 +1901,18 @@ body[data-slug="notes/sediment-stirring"] .sediment-bubble-2 {
 /* Floating buttons that look illegal */
 .chaos-controls {
   position: fixed;
-  left: 18px;
-  bottom: 104px;
+  inset: 0;
   z-index: 99999;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  max-width: min(92vw, 640px);
+  display: block;
+  pointer-events: none;
   direction: rtl;
 }
 
 .chaos-btn {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: auto !important;
   border: 3px solid #fff !important;
   border-radius: 15px !important;
   padding: 9px 13px !important;

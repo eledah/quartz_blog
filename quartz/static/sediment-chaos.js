@@ -126,8 +126,9 @@
       timeouts: new Set(),
       popups: [],
       ads: [],
+      buttons: [],
       popupLimit: 8,
-      audioOn: false,
+      audioOn: true,
       audio: null,
       vortex: false,
       hue: randInt(0, 360),
@@ -210,6 +211,10 @@
       s.popups.forEach((p) => {
         p.w = p.el.offsetWidth
         p.h = p.el.offsetHeight
+      })
+      s.buttons.forEach((b) => {
+        b.w = b.el.offsetWidth
+        b.h = b.el.offsetHeight
       })
     }
 
@@ -310,6 +315,29 @@
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r * t + 0.5, 0, Math.PI * 2)
         ctx.fill()
+      }
+
+      // Chaos control buttons drift around like escaped toolbar icons
+      for (const b of s.buttons) {
+        const slow = b.hover ? 0.12 : 1
+        b.x += b.vx * dt * slow
+        b.y += b.vy * dt * slow
+        if (b.x < 8) {
+          b.x = 8
+          b.vx = Math.abs(b.vx)
+        } else if (b.x + b.w > W - 8) {
+          b.x = Math.max(8, W - b.w - 8)
+          b.vx = -Math.abs(b.vx)
+        }
+        if (b.y < 54) {
+          b.y = 54
+          b.vy = Math.abs(b.vy)
+        } else if (b.y + b.h > H - 46) {
+          b.y = Math.max(54, H - b.h - 46)
+          b.vy = -Math.abs(b.vy)
+        }
+        b.el.style.left = b.x + "px"
+        b.el.style.top = b.y + "px"
       }
 
       // Popups drift and bounce around the viewport
@@ -448,8 +476,8 @@
       (e) => {
         s.mouse.x = e.clientX
         s.mouse.y = e.clientY
-        cursor.style.left = e.clientX + "px"
-        cursor.style.top = e.clientY + "px"
+        cursor.style.left = e.clientX + 15 + "px"
+        cursor.style.top = e.clientY + 15 + "px"
         const center = document.querySelector(".center")
         if (center) {
           const tx = ((e.clientY / innerHeight) - 0.5) * -2.4
@@ -656,7 +684,7 @@
 
       const audio = { ctx, master, noise }
       audio.blip = () => {
-        if (!s.audioOn) return
+        if (!s.audioOn || ctx.state !== "running") return
         const osc = ctx.createOscillator()
         const gain = ctx.createGain()
         osc.type = pick(["sine", "square", "triangle", "sawtooth"])
@@ -673,6 +701,23 @@
       return audio
     }
 
+    function enableAudio() {
+      if (!s || state !== s) return
+      const a = initAudio()
+      if (!a) return
+      if (a.ctx.state === "suspended") {
+        a.ctx.resume().catch(() => {})
+      }
+      a.master.gain.value = s.audioOn ? 0.45 : 0
+      if (s.audioOn) {
+        if (!a.blipTimer) a.blipTimer = every(a.blip, 220)
+      } else if (a.blipTimer) {
+        clearInterval(a.blipTimer)
+        s.intervals.delete(a.blipTimer)
+        a.blipTimer = null
+      }
+    }
+
     let audioBtn = null
     function toggleAudio() {
       const a = initAudio()
@@ -681,14 +726,17 @@
         return
       }
       s.audioOn = !s.audioOn
-      if (a.ctx.state === "suspended") a.ctx.resume()
-      a.master.gain.linearRampToValueAtTime(s.audioOn ? 0.45 : 0, a.ctx.currentTime + 0.15)
       if (s.audioOn) {
-        if (!a.blipTimer) a.blipTimer = every(a.blip, 220)
+        enableAudio()
         showToast("🔊 صدای نوشابه روشن شد! لطفاً با هدفون گوش ندهید!")
       } else {
-        if (a.blipTimer) clearInterval(a.blipTimer)
-        a.blipTimer = null
+        if (a.ctx.state === "suspended") a.ctx.resume().catch(() => {})
+        a.master.gain.value = 0
+        if (a.blipTimer) {
+          clearInterval(a.blipTimer)
+          s.intervals.delete(a.blipTimer)
+          a.blipTimer = null
+        }
         showToast("🔇 صدای نوشابه خاموش شد! (بقیه‌اش هست)")
       }
       if (audioBtn) audioBtn.textContent = s.audioOn ? "🔇 صدای نوشابه" : "🔊 صدای نوشابه"
@@ -696,6 +744,7 @@
 
     // --------------------------------------------------------------- controls
     const controls = make("div", "chaos-controls")
+    document.body.appendChild(controls)
     function addButton(label, handler) {
       const btn = make("button", "chaos-btn", label)
       btn.type = "button"
@@ -708,6 +757,27 @@
         { signal },
       )
       controls.appendChild(btn)
+      const w = btn.offsetWidth || 120
+      const h = btn.offsetHeight || 42
+      const obj = {
+        el: btn,
+        x: rand(12, Math.max(12, innerWidth - w - 12)),
+        y: rand(innerHeight * 0.52, Math.max(innerHeight * 0.52, innerHeight - h - 70)),
+        w,
+        h,
+        vx: (Math.random() < 0.5 ? -1 : 1) * rand(28, 72),
+        vy: (Math.random() < 0.5 ? -1 : 1) * rand(18, 52),
+        hover: false,
+      }
+      btn.style.left = obj.x + "px"
+      btn.style.top = obj.y + "px"
+      btn.addEventListener("pointerenter", () => {
+        obj.hover = true
+      }, { signal })
+      btn.addEventListener("pointerleave", () => {
+        obj.hover = false
+      }, { signal })
+      s.buttons.push(obj)
       return btn
     }
 
@@ -735,7 +805,7 @@
       spawnEmojiRain(45)
       showToast("☄️ باران موشک و پشمک آغاز شد!")
     })
-    audioBtn = addButton("🔊 صدای نوشابه", toggleAudio)
+    audioBtn = addButton(s.audioOn ? "🔇 صدای نوشابه" : "🔊 صدای نوشابه", toggleAudio)
     addButton("☢️ حالت آشوب", () => party())
     addButton("🪩 برقصیم", () => {
       spamHeadingsGlitch()
@@ -748,7 +818,15 @@
       spawnPopup()
       spawnEmojiRain(16)
     })
-    document.body.appendChild(controls)
+
+    // Voice is ON by default; browsers need a gesture before an AudioContext can sound.
+    initAudio()
+    enableAudio()
+    const wakeAudio = () => {
+      if (state === s) enableAudio()
+    }
+    window.addEventListener("pointerdown", wakeAudio, { signal, once: true })
+    window.addEventListener("keydown", wakeAudio, { signal, once: true })
 
     // --------------------------------------------------------- existing banners
     document.querySelectorAll(".sediment-header, .sediment-header-2").forEach((header) => {
@@ -872,7 +950,7 @@
     later(() => {
       if (state === s) {
         spawnPopup()
-        showToast("🎉 خوش آمدید! لطفاً منتظر آشوب بمانید!")
+        showToast("🎉 خوش آمدید! صدا پیش‌فرض روشن است؛ یک‌جا کلیک کن!")
       }
     }, 900)
   }
