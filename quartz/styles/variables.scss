@@ -3,18 +3,19 @@
 /**
  * Two-layout breakpoints — mobile below 1200px, desktop at 1200px+.
  * No tablet tier; $tablet is disabled so only mobileGrid / desktopGrid apply.
+ *
+ * The queries don't overlap: `$mobile` covers widths up to 1199px and `$desktop`
+ * starts above it, so only one layout applies at any width. The range syntax is
+ * lowered for older browsers when the stylesheet is built (lightningcss).
  */
 $breakpoints: (
   mobile: 1199px,
   desktop: 1200px,
 );
 
-$mobileBreakpoint: map.get($breakpoints, mobile);
-$desktopBreakpoint: map.get($breakpoints, desktop);
-
-$mobile: "(max-width: #{$mobileBreakpoint})";
-$desktop: "(min-width: #{$desktopBreakpoint})";
+$mobile: "(width <= #{map.get($breakpoints, mobile)})";
 $tablet: "(max-width: 0)";
+$desktop: "(width > #{map.get($breakpoints, mobile)})";
 
 $pageWidth: 750px;
 $sidePanelWidth: 380px;
@@ -23,9 +24,12 @@ $boldWeight: 700;
 $semiBoldWeight: 600;
 $normalWeight: 400;
 
+// The content column is minmax(0, 1fr), not auto: an auto track grows to its widest item's
+// min-content, so one wide element (a themed header row, a long unbreakable word) widened the
+// whole page past the screen instead of overflowing on its own.
 $mobileGrid: (
   templateRows: "auto auto auto auto auto",
-  templateColumns: "auto",
+  templateColumns: "minmax(0, 1fr)",
   rowGap: "5px",
   columnGap: "5px",
   templateAreas:
