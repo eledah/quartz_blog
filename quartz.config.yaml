@@ -5,7 +5,8 @@ configuration:
   enableSPA: true
   enablePopovers: true
   analytics:
-    provider: plausible
+    provider: goatcounter
+    websiteId: eledah
   locale: fa-IR
   baseUrl: blog.eledah.ir
   ignorePatterns:
