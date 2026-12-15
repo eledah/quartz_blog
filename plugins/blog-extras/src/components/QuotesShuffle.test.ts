@@ -121,3 +121,60 @@ test("repeated navigation and zero or one quote are safe", () => {
   assert.equal(current.children.length, 1)
   assert.equal(current.children[0].tagName, "BLOCKQUOTE")
 })
+
+test("shuffles quotes wrapped in Obsidian block wrappers without moving other wrappers", () => {
+  const QuotesShuffle = QuotesShuffleConstructor()
+  const children: any[] = []
+  const content = {
+    get children() {
+      return children
+    },
+  }
+  const wrappedQuote = (text: string) => {
+    const wrapper: any = { tagName: "DIV", children: [] as any[] }
+    const blockquote: any = {
+      tagName: "BLOCKQUOTE",
+      textContent: text,
+      replaceWith(node: any) {
+        const index = wrapper.children.indexOf(this)
+        wrapper.children[index] = node
+        if (node !== this) node.parent = wrapper
+      },
+    }
+    wrapper.children.push(blockquote)
+    return wrapper
+  }
+  const a = wrappedQuote("A"),
+    b = wrappedQuote("B"),
+    c = wrappedQuote("C")
+  const lineBreak = { tagName: "DIV", children: [{ tagName: "BR" }] }
+  children.push(a, lineBreak, b, c)
+  let handler: (event: { detail: { url: string } }) => void = () => {}
+  runInNewContext(QuotesShuffle.afterDOMLoaded as string, {
+    document: {
+      addEventListener: (_name: string, callback: typeof handler) => {
+        handler = callback
+      },
+      querySelector: (selector: string) => {
+        assert.equal(selector, "article > .markdown-rendered")
+        return content
+      },
+      createComment: () => ({
+        tagName: "#comment",
+        replaceWith(node: any) {
+          for (const wrapper of [a, b, c]) {
+            const index = wrapper.children.indexOf(this)
+            if (index !== -1) wrapper.children[index] = node
+          }
+        },
+      }),
+    },
+    Math: { floor: Math.floor, random: () => 0 },
+  })
+  handler({ detail: { url: "quotes" } })
+  assert.equal(children[1], lineBreak)
+  assert.deepEqual(
+    [a, b, c].map((wrapper) => wrapper.children[0].textContent),
+    ["B", "C", "A"],
+  )
+})

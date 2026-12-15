@@ -270,7 +270,12 @@ document.addEventListener("nav", (event) => {
   const content = document.querySelector("article > .markdown-rendered");
   if (!content) return;
 
-  const quotes = Array.from(content.children).filter((child) => child.tagName === "BLOCKQUOTE");
+  // Obsidian's block wrappers put each blockquote inside a top-level div (div.el-blockquote).
+  const getBlockquote = (child) => {
+    if (child.tagName === "BLOCKQUOTE") return child;
+    return Array.from(child.children ?? []).find((node) => node.tagName === "BLOCKQUOTE") ?? null;
+  };
+  const quotes = Array.from(content.children).map(getBlockquote).filter(Boolean);
   // Replace quote positions only, leaving every intervening node (including <br>s) in place.
   const placeholders = quotes.map((quote) => {
     const placeholder = document.createComment("quote-position");
