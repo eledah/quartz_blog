@@ -173,40 +173,58 @@ async function main() {
   const existing = await listExistingObjects();
   const files = await walk(SITE_DIR);
 
+  // Quartz emits clean URLs (e.g. /essays/name) but writes essays/name.html.
+  // S3-style static websites don't rewrite extensionless paths to .html, so
+  // also upload each non-index HTML page under its extensionless key. This
+  // keeps URLs and their relative asset links identical to GitHub Pages.
+  const objects = [];
+  const seenKeys = new Set();
+  const addObject = (key, fullPath, contentType) => {
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+    objects.push({ key, fullPath, contentType });
+  };
+  for (const file of files) {
+    const contentType = mimeFor(file.key);
+    addObject(file.key, file.fullPath, contentType);
+    if (file.key.endsWith(".html") && path.posix.basename(file.key) !== "index.html") {
+      addObject(file.key.slice(0, -5), file.fullPath, contentType);
+    }
+  }
+
   let uploaded = 0;
   let skipped = 0;
   const failures = [];
 
   await runPool(
-    files,
-    async (file) => {
+    objects,
+    async (object) => {
       try {
-        const buffer = await fs.readFile(file.fullPath);
+        const buffer = await fs.readFile(object.fullPath);
         const md5 = createHash("md5").update(buffer).digest("hex");
-        const old = existing.get(file.key);
+        const old = existing.get(object.key);
         const oldEtag = String(old?.etag ?? "").replaceAll('"', "");
         if (old && Number(old.size) === buffer.byteLength && oldEtag === md5) {
           skipped++;
           return;
         }
-        await uploadFile(file.key, buffer, mimeFor(file.key));
+        await uploadFile(object.key, buffer, object.contentType);
         uploaded++;
-        if (uploaded % 50 === 0) console.log(`uploaded ${uploaded}/${files.length}`);
+        if (uploaded % 50 === 0) console.log(`uploaded ${uploaded}/${objects.length}`);
       } catch (error) {
-        failures.push(`${file.key}: ${error.message}`);
+        failures.push(`${object.key}: ${error.message}`);
       }
     },
     CONCURRENCY,
   );
 
   if (failures.length) {
-    console.error(`Failed to upload ${failures.length} file(s):`);
+    console.error(`Failed to upload ${failures.length} object(s):`);
     for (const failure of failures.slice(0, 20)) console.error(`  ${failure}`);
     process.exit(1);
   }
 
-  const currentKeys = new Set(files.map((file) => file.key));
-  const stale = [...existing.keys()].filter((key) => !currentKeys.has(key));
+  const stale = [...existing.keys()].filter((key) => !seenKeys.has(key));
   for (let i = 0; i < stale.length; i += 100) {
     await api(`/buckets/${BUCKET}/objects`, {
       method: "POST",
@@ -215,7 +233,7 @@ async function main() {
   }
 
   console.log(
-    `Done. files=${files.length} uploaded=${uploaded} unchanged=${skipped} deleted=${stale.length}`,
+    `Done. files=${files.length} objects=${objects.length} uploaded=${uploaded} unchanged=${skipped} deleted=${stale.length}`,
   );
 }
 
