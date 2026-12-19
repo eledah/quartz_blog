@@ -1,6 +1,6 @@
 ---
 title: سخن جالب
-draft: false
+draft: true
 tags:
 date: 2026-03-02
 featured: false

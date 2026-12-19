@@ -189,3 +189,5 @@ date: 2024-05-18
 <blockquote class="farsi-blockquote">اما آنانی که به خداوند امید بسته‌اند نیروی تازه می‌یابند و مانند عقاب پرواز می‌کنند؛ می‌دوند و خسته نمی‌شوند، راه می‌روند و ناتوان نمی‌گردند.<footer class="farsi-footer">اشعیا، باب ۴۰، آیه ۳۱</footer></blockquote>
 
 <blockquote class="english-blockquote">Sacrifice is nothing other than the production of sacred things.<footer class="english-footer">Georges Bataille</footer></blockquote>
+
+<blockquote class="farsi-blockquote">بهترین راه برای پیروی از فیلسوفان بزرگ چیست؟ تکرار آنچه گفتند؟، یا آفرینش مفاهیم برای مسائلی که ناگزیر تغییر می‌کنند؟<footer class="farsi-footer">ژیل دلوژ</footer></blockquote>
