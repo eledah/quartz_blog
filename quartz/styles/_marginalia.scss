@@ -68,8 +68,7 @@ article:has(aside.margin-note[data-margin-anchor]) {
         --margin-width: 264px;
       }
 
-      // A sticky sidebar would scroll over the notes. Keep the graph above
-      // them and the remaining widgets in the same column after the article.
+      // Keep the graph above the notes without reserving the entire column.
       > .sidebar.right {
         display: contents;
 
@@ -78,20 +77,6 @@ article:has(aside.margin-note[data-margin-anchor]) {
           align-self: start;
           justify-self: center;
           margin-top: 1rem;
-        }
-
-        :is(.recent-notes, .backlinks) {
-          grid-column: 3;
-          margin: 1rem 2rem;
-          min-width: 0;
-        }
-
-        .recent-notes {
-          grid-row: 2;
-        }
-
-        .backlinks {
-          grid-row: 3;
         }
       }
     }

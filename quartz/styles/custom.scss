@@ -1135,7 +1135,7 @@ pre:has(>code.mermaid) .clipboard-button {
   }
 }
 
-// Desktop: sticky sidebars (grid items must not stretch to full row height)
+// Keep navigation sticky, but let the graph scroll with the page.
 @media (min-width: $desktopBreakpoint) {
     .page-header {
         margin: 0rem auto 0 !important;
@@ -1149,6 +1149,12 @@ pre:has(>code.mermaid) .clipboard-button {
         overflow-y: auto;
         overscroll-behavior: contain;
         margin-top: 7rem !important;
+    }
+
+    .page > #quartz-body > .sidebar.right {
+        position: static;
+        max-height: none;
+        overflow: visible;
     }
 }
 
