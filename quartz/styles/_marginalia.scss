@@ -10,16 +10,18 @@
 
 article:has(aside.margin-note[data-margin-anchor]) {
   --margin-ink: #244b9e;
+  --margin-body-color: #555;
   --margin-width: 0px;
   --margin-gap: 96px;
 
   aside.margin-note[data-margin-anchor] {
-    color: var(--margin-ink);
-    font-family: var(--bodyFont);
-    font-size: 0.875rem;
+    > .margin-title {
+      display: none;
+    }
 
     > .margin-body {
-      font-family: "Maneli", var(--bodyFont);
+      color: var(--margin-body-color);
+      font-family: "Maneli", sans-serif;
       font-size: 1.125rem;
       line-height: 1.65;
 
@@ -40,16 +42,38 @@ article:has(aside.margin-note[data-margin-anchor]) {
       &.margin-positioned {
         border-inline-start: 0;
         padding-inline-start: 0;
+      }
+    }
+  }
 
-        > .margin-title {
-          padding-inline-end: 1.5rem;
-        }
+  @media screen {
+    // Keep fragment navigation in the tab order without reserving space for the symbols.
+    :is(.margin-reference, .margin-back) {
+      position: absolute;
 
-        > .margin-back {
-          position: absolute;
-          inset-block-start: 0;
-          inset-inline-end: 0;
-        }
+      &:not(:focus-visible) {
+        inline-size: 1px;
+        block-size: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      &:focus-visible {
+        z-index: 1;
+        background: var(--light);
+      }
+    }
+
+    :is(aside.margin-note[data-margin-anchor], [data-margin-note]) {
+      &.margin-related:not(:focus-visible) {
+        outline: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
       }
     }
   }
@@ -58,6 +82,7 @@ article:has(aside.margin-note[data-margin-anchor]) {
 @media screen {
   [saved-theme="dark"] article:has(aside.margin-note[data-margin-anchor]) {
     --margin-ink: #a7c3ff;
+    --margin-body-color: #bfc2c7;
   }
 
   // Use the existing 380px physical left column. Keep Quartz's article card,
@@ -66,6 +91,25 @@ article:has(aside.margin-note[data-margin-anchor]) {
     .page[data-frame="default"] > #quartz-body:has(> .center > article aside.margin-note[data-margin-anchor]) {
       > .center > article {
         --margin-width: 264px;
+
+        aside.margin-note[data-margin-anchor].margin-positioned {
+          --margin-tilt: -0.5deg;
+
+          &:nth-of-type(even) {
+            --margin-tilt: 0.4deg;
+          }
+
+          &:nth-of-type(3n) {
+            --margin-tilt: -0.25deg;
+          }
+
+          // Tilt only the body; leave room for its corners inside the measured aside.
+          > .margin-body {
+            margin: 0 8px;
+            padding-block: 2px;
+            rotate: var(--margin-tilt);
+          }
+        }
       }
 
       // Keep the graph above the notes without reserving the entire column.
@@ -109,6 +153,10 @@ article:has(aside.margin-note[data-margin-anchor]) {
         width: auto !important;
         margin-block: 0.75em;
       }
+    }
+
+    :is(aside.margin-note[data-margin-anchor], [data-margin-note]).margin-related {
+      outline: none;
     }
 
     mark[data-ink][data-margin-note] {
