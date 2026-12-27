@@ -14,6 +14,8 @@ $connector-gap: 48px;
 $prose: 720px;
 // Leave 640px of prose even with the full rail, gap and both page gutters.
 $rail-min: 640px + $rail + $connector-gap + 48px;
+$wide-gutter: 48px;
+$wide-min: 640px + 2 * ($rail + $connector-gap + $wide-gutter);
 
 article:has(aside.margin-note[data-margin-anchor]) {
   --margin-ink: #244b9e;
@@ -237,6 +239,47 @@ article:has(aside.margin-note[data-margin-anchor]) {
 
           > footer {
             grid-area: 7 / 1 / auto / -1;
+          }
+        }
+
+        @container marginalia (min-width: #{$wide-min}) {
+          // RTL column order: physical right widgets, centered prose, physical left notes.
+          grid-template-columns: $rail minmax(640px, $prose) $rail;
+          padding-inline: $wide-gutter;
+
+          > .sidebar.left {
+            grid-area: 1 / 2;
+          }
+
+          > .center {
+            grid-area: 2 / 2 / 6;
+          }
+
+          > .sidebar.right {
+            // Stretch the wrapper across the essay rows so the graph has room
+            // to stick. End it before the backlinks row to prevent overlap.
+            > .desktop-only:has(> .graph) {
+              display: block;
+              grid-area: 1 / 1 / 6;
+              align-self: stretch;
+              min-width: 0;
+              padding-block: 2rem 1rem;
+
+              > .graph {
+                position: sticky;
+                inset-block-start: 2rem;
+              }
+            }
+
+            > .desktop-only > .backlinks {
+              grid-area: 6 / 1;
+              min-width: 0;
+              overflow-wrap: anywhere;
+            }
+
+            .recent-notes {
+              grid-area: 6 / 3;
+            }
           }
         }
       }
