@@ -82,15 +82,15 @@ article:has(aside.margin-note[data-margin-anchor]) {
     }
   }
 
-  [reader-mode="on"] article:has(aside.margin-note[data-margin-anchor]) {
+  [reader-mode="on"] article {
     aside.margin-note[data-margin-anchor],
     .margin-reference,
     svg.margin-connectors,
-    [data-margin-note] + svg.rough-annotation {
+    svg.margin-ink {
       display: none;
     }
 
-    mark[data-ink][data-margin-note] {
+    mark[data-ink] {
       background: none;
       color: inherit;
     }
