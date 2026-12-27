@@ -30,6 +30,17 @@
       "resolved": "/root/cursor-workspace/quartz_blog/plugins/featured-cards",
       "commit": "local",
       "installedAt": "2026-08-07T13:21:25.258Z"
+    },
+    "rough-notation": {
+      "source": {
+        "repo": "github:eledah/quartz-rough-notation",
+        "ref": "main",
+        "name": "rough-notation"
+      },
+      "resolved": "https://github.com/eledah/quartz-rough-notation.git",
+      "commit": "14c59b1d095b973158c7c333095f0c03b404fa54",
+      "ref": "main",
+      "installedAt": "2026-12-27T15:41:58.985Z"
     }
   }
 }

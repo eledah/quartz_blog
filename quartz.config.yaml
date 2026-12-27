@@ -71,6 +71,16 @@ plugins:
   - source: ./plugins/bidi-text
     enabled: true
     order: 35
+  - source:
+      repo: github:eledah/quartz-rough-notation
+      ref: main
+      name: rough-notation
+    enabled: true
+    order: 36
+    options:
+      authorLabel: "یادداشت نویسنده"
+      noteLabel: "خواندن یادداشت حاشیه‌ای"
+      backLabel: "بازگشت به متن"
   - source: "@quartz-community/github-flavored-markdown"
     enabled: true
     order: 40

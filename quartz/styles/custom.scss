@@ -1,5 +1,6 @@
 @use "./variables.scss" as *;
 @use "./print.scss" as print;
+@use "./marginalia";
 
 .footnotes > ol {
   padding-inline: 40px;
