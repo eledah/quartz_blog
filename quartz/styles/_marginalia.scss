@@ -93,21 +93,32 @@ article:has(aside.margin-note[data-margin-anchor]) {
         --margin-width: 264px;
 
         aside.margin-note[data-margin-anchor].margin-positioned {
-          --margin-tilt: -0.5deg;
+          --margin-tilt: -2deg;
+          --margin-tilt-min: -2.5deg;
+          --margin-tilt-max: -1.5deg;
 
           &:nth-of-type(even) {
-            --margin-tilt: 0.4deg;
+            --margin-tilt: 1.7deg;
+            --margin-tilt-min: 1.2deg;
+            --margin-tilt-max: 2.2deg;
           }
 
           &:nth-of-type(3n) {
-            --margin-tilt: -0.25deg;
+            --margin-tilt: -1.2deg;
+            --margin-tilt-min: -1.5deg;
+            --margin-tilt-max: -0.9deg;
           }
 
           // Tilt only the body; leave room for its corners inside the measured aside.
           > .margin-body {
             margin: 0 8px;
-            padding-block: 2px;
+            padding-block: 6px;
             rotate: var(--margin-tilt);
+
+            // Interpolate the function name so Sass emits CSS random(), not its own random().
+            @supports (rotate: #{"random"}(element-scoped, 1deg, 2deg)) {
+              rotate: #{"random"}(element-scoped, var(--margin-tilt-min), var(--margin-tilt-max));
+            }
           }
         }
       }
