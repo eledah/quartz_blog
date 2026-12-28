@@ -308,6 +308,8 @@ plugins:
         strict: true
         reactionsEnabled: true
         inputPosition: bottom
+        # Giscus fetches themes with CORS; the blog CDN can cache a response without Origin.
+        themeUrl: https://eledah-blog.s3-website.ir-central1.arvanstorage.ir/static/giscus
         lightTheme: light
         darkTheme: dark
         lang: fa
