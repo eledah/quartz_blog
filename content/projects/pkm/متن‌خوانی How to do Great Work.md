@@ -1,7 +1,7 @@
 ---
 title: "متن‌خوانی: How to do Great Work"
 description: مرور یکی از بهترین توصیه‌نامه‌ها برای انجام کارهای بزرگ
-image: /attachment/The_Doctor_Luke_Fildes_crop.jpg
+image: /attachment/the_doctor_luke_fildes_crop.jpg
 featured: true
 draft: false
 tags:
