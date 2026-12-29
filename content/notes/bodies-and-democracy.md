@@ -4,7 +4,7 @@ draft: false
 tags:
   - بدن
 date: 2026-04-03
-featured: true
+featured: false
 description: حضورِ فیزیکی، ضامنِ انسانی ماندنِ اختلافات است
 image: /attachment/bacon-three-studies-figures-base-crucifixion.jpg
 order: 4

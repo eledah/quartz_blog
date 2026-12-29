@@ -4,8 +4,8 @@ draft: false
 tags:
   - بدن
 date: 2026-03-17
-featured: false
-order:
+featured: true
+order: 4
 description: پورنوگرافی سبکی از نگاه به دنیاست
 image: /attachment/penalty.jpeg
 ---

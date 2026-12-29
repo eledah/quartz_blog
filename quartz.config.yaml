@@ -238,6 +238,13 @@ plugins:
       position: beforeBody
       priority: 9
       component: QuotesShuffle
+  - source: ./plugins/blog-extras
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 5
+      condition: is-index
+      component: IndexQuote
   - source: "@quartz-community/article-title"
     enabled: true
     layout:

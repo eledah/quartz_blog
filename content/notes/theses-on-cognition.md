@@ -5,8 +5,8 @@ tags:
 date: 2026-09-24
 image: /attachment/epistemology.jpg
 description: انسان چگونه می‌شناسد و چطور نظرش را عوض می‌کند؟
-featured: true
-order: 1
+featured: false
+order:
 ---
 **یک.** هر موجود زنده‌ای همواره می‌خواهد غافل‌گیری و عدم قطعیت خود را حداقل کند.
 

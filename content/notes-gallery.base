@@ -19,3 +19,18 @@ views:
     image: note.image
     cardSize: 160
     imageAspectRatio: 0.45
+  - type: table
+    name: View
+    filters:
+      and:
+        - "!image.isEmpty()"
+    order:
+      - title
+      - draft
+      - featured
+      - order
+    sort:
+      - property: featured
+        direction: DESC
+    columnSize:
+      note.order: 103

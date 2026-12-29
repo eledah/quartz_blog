@@ -1,1 +1,8 @@
-export { PageTitle, Footer, PrintButton, PrintSource, QuotesShuffle } from "./components"
+export {
+  PageTitle,
+  Footer,
+  IndexQuote,
+  PrintButton,
+  PrintSource,
+  QuotesShuffle,
+} from "./components"

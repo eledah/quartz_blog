@@ -1,5 +1,6 @@
 export { default as PageTitle } from "./PageTitle"
 export { default as Footer } from "./Footer"
+export { default as IndexQuote } from "./IndexQuote"
 export { default as PrintButton } from "./PrintButton"
 export { default as PrintSource } from "./PrintSource"
 export { default as QuotesShuffle } from "./QuotesShuffle"

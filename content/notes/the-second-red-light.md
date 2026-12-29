@@ -4,7 +4,7 @@ draft: false
 tags:
 date: 2025-12-30
 image: /attachment/red-lights.jpg
-featured: false
+featured: true
 order: 2
 description: چاره‌ای جز پیشرفت نداریم
 ---
